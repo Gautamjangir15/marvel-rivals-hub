@@ -1,0 +1,227 @@
+/* ============================================
+   ALL IMPORTS MUST COME FIRST
+   ============================================ */
+
+/* 1. Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* 2. Cyberpunk Font (local) */
+@font-face {
+  font-family: 'Cyberpunk';
+  src: url('assets/fonts/Cyberpunk.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Add your custom font */
+@font-face {
+  font-family: 'Robus';
+  src: url('assets/fonts/marvel.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================
+   TAILWIND DIRECTIVES (MUST COME AFTER IMPORTS)
+   ============================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   CUSTOM LAYERS
+   ============================================ */
+
+@layer base {
+  body {
+    @apply m-0 overflow-x-hidden bg-black text-white font-rajdhani;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-black/30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-marvel-gold rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-yellow-500;
+  }
+}
+
+@layer utilities {
+  /* Font utilities */
+  .font-cyberpunk {
+    font-family: 'Cyberpunk', 'Bangers', cursive;
+  }
+  
+  /* Glow utilities */
+  .glow-text {
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.6), 0 0 40px rgba(251, 191, 36, 0.3);
+  }
+
+  .glow-blue {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.3);
+  }
+
+  .glow-green {
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 40px rgba(34, 197, 94, 0.3);
+  }
+
+  .glow-orange {
+    text-shadow: 0 0 20px rgba(249, 115, 22, 0.6), 0 0 40px rgba(249, 115, 22, 0.3);
+  }
+
+  /* Card utilities */
+  .card-glow {
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.15);
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.35);
+  }
+
+  /* Role utilities */
+  .role-duelist {
+    @apply border-blue-500 shadow-blue-500/30;
+  }
+  
+  .role-vanguard {
+    @apply border-orange-500 shadow-orange-500/30;
+  }
+  
+  .role-strategist {
+    @apply border-green-500 shadow-green-500/30;
+  }
+
+  .role-duelist-bg {
+    @apply bg-blue-500/20;
+  }
+  
+  .role-vanguard-bg {
+    @apply bg-orange-500/20;
+  }
+  
+  .role-strategist-bg {
+    @apply bg-green-500/20;
+  }
+
+  /* Clip path utilities */
+  .clip-path-skew {
+    clip-path: polygon(0% 0%, 100% 0%, 95% 100%, 5% 100%);
+  }
+
+  .clip-path-sharp {
+    clip-path: polygon(0% 0%, 100% 0%, 90% 50%, 100% 100%, 0% 100%, 10% 50%);
+  }
+
+  /* Comic border */
+  .comic-border {
+    position: relative;
+  }
+
+  .comic-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    clip-path: polygon(0% 0%, 100% 0%, 98% 100%, 2% 100%);
+    pointer-events: none;
+  }
+}
+
+/* ============================================
+   CUSTOM COMPONENT STYLES
+   ============================================ */
+
+/* Skip Button - Cyberpunk Style */
+.skip-btn-cyberpunk {
+  position: relative;
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+  color: white;
+  font-family: 'Cyberpunk', 'Bangers', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  padding: 14px 36px;
+  clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 0% 100%);
+  transition: all 0.3s ease;
+  text-shadow: 0 0 20px rgba(239, 68, 68, 0.6), 0 0 40px rgba(239, 68, 68, 0.3);
+}
+
+.skip-btn-cyberpunk::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  z-index: -1;
+  clip-path: polygon(0% 0%, 100% 0%, 90% 100%, 0% 100%);
+}
+
+.skip-btn-cyberpunk:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  transform: scale(1.05);
+  box-shadow: 0 0 50px rgba(239, 68, 68, 0.5), 0 0 100px rgba(239, 68, 68, 0.2);
+}
+
+/* Superhero Logo - Jagged Text */
+.jagged-text {
+  font-family: 'Bangers', cursive;
+  text-transform: uppercase;
+  letter-spacing: -0.08em;
+  transform: perspective(500px) rotateX(2deg) rotateY(-2deg);
+}
+
+.jagged-text span {
+  display: inline-block;
+  transform: skewX(-5deg);
+}
+
+.jagged-text .first {
+  font-size: 1.4em;
+  transform: skewX(-10deg) scaleY(1.1);
+  display: inline-block;
+}
+
+.jagged-text .last {
+  font-size: 1.4em;
+  transform: skewX(10deg) scaleY(1.1);
+  display: inline-block;
+}
+
+.jagged-text .middle {
+  font-size: 0.85em;
+  transform: scaleY(0.9);
+  display: inline-block;
+}
+
+/* Sound toggle */
+.sound-toggle {
+  width: 48px;
+  height: 48px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 0% 100%);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.sound-toggle:hover {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.2);
+}
