@@ -19,7 +19,7 @@ const HeroVideo = ({ heroName, fallbackImage }) => {
     );
   }
 
-  const videoPath = `/src/assets/hero_videos/${heroName}.mp4`;
+  const videoPath = `/hero_videos/${heroName}.mp4`;
 
   return (
     <div className="w-full h-full bg-black overflow-hidden relative">

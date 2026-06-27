@@ -63,7 +63,7 @@ const Landing = () => {
         controls={false}
       >
         <source 
-          src={`/src/assets/intro_videos/intro${selectedIntro}.mp4`} 
+          src={`/intro_videos/intro${selectedIntro}.mp4`} 
           type="video/mp4" 
         />
       </video>
